@@ -1,0 +1,27 @@
+class Solution:
+    def groupAnagrams(self, strs: List[str]) -> List[List[str]]:
+        result = []
+        result.append([strs[0]])
+        flag = 0
+
+        for i in range(1, len(strs)):
+            flag = 0
+            for j in range(len(result)):
+                if self.isAnagram(result[j][0], strs[i]):
+                    result[j].append(strs[i])
+                    flag = 1
+                    break
+            if not flag:
+                result.append([strs[i]])
+        return result
+
+
+    def isAnagram(self, s: str, t: str) -> bool:
+        if len(s) != len(t):
+            return False
+
+        for i in set(s):
+            if s.count(i) != t.count(i):
+                return False
+
+        return True
