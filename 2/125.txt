@@ -1,0 +1,40 @@
+class Solution:
+    def isPalindrome(self, s: str) -> bool:
+        s = s.lower()
+        for i in s:
+            if i == ',' or i == '.' or i == '!' or i == '?' or i == ' ' or i == ';' or i == ':' or i == '(' or i == ')' or i == '-' or i == '%':
+                s = s.replace(i, '')
+
+        start = 0
+        end = len(s) - 1
+
+        while start <= end:
+            if s[start] != s[end]:
+                return False
+            start += 1
+            end -= 1
+        
+        return True
+
+
+
+class Solution {
+public:
+    bool isPalindrome(string s) {
+        string filter_s;
+        for (char c : s) {
+            if (isalnum(c)) {
+                filter_s += tolower(c);
+            }
+        }
+
+        int start = 0, end = filter_s.size() - 1;
+        while (start <= end) {
+            if (filter_s[start] != filter_s[end]) return false;
+            start++;
+            end--;
+        }
+
+        return true;
+    }
+};

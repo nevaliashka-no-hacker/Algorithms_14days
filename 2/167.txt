@@ -1,0 +1,31 @@
+class Solution:
+    def twoSum(self, numbers: List[int], target: int) -> List[int]:
+        left = 0
+        right = len(numbers) - 1
+        while left < right:
+            if numbers[left] + numbers[right] > target:
+                right -= 1
+            elif numbers[left] + numbers[right] < target:
+                left += 1
+            else:
+                return [left + 1, right + 1]
+
+
+
+class Solution {
+public:
+    vector<int> twoSum(vector<int>& numbers, int target) {
+        int left = 0, right = numbers.size() - 1;
+        vector<int> result(2);
+        while (left < right) {
+            if (numbers[left] + numbers[right] > target) right--;
+            else if (numbers[left] + numbers[right] < target) left++;
+            else {
+                result[0] = left + 1;
+                result[1] = right + 1;
+                return result;
+            }
+        }
+        return result;
+    }
+};
